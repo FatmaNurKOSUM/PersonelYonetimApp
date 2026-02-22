@@ -1,0 +1,73 @@
+@{
+    var searchTerm = Context.Request.Query["searchString"].ToString();
+}
+
+<nav class="navbar navbar-expand bg-white border-bottom sticky-top">
+    <div class="container-fluid px-4">
+
+        <div class="d-flex align-items-center justify-content-between w-100">
+
+            <!-- SOL TARAF (Arama) -->
+            <form asp-controller="Personel"
+                  asp-action="Index"
+                  method="get"
+                  class="position-relative"
+                  style="max-width:420px; width:100%;">
+
+                <i class="bi bi-search position-absolute"
+                   style="left:12px; top:50%; transform:translateY(-50%); color:#9ca3af;"></i>
+
+                <input type="text"
+                       name="searchString"
+                       value="@searchTerm"
+                       class="form-control ps-5"
+                       placeholder="Ad veya Soyad ara..."
+                       style="border-radius:12px; background:#f8fafc;" />
+
+                @if (!string.IsNullOrWhiteSpace(searchTerm))
+                {
+                    <a asp-controller="Personel"
+                       asp-action="Index"
+                       class="btn btn-link position-absolute p-0"
+                       style="right:10px; top:50%; transform:translateY(-50%); color:#9ca3af;"
+                       aria-label="Temizle">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                }
+            </form>
+
+
+            <!-- SAĞ TARAF (Kullanıcı + Çıkış) -->
+            @if (Context.Session.GetString("logged") == "true")
+            {
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="fw-semibold text-dark">
+                        <i class="bi bi-person-circle me-1"></i>
+                        @Context.Session.GetString("username")
+                    </span>
+
+                    <a asp-controller="Auth"
+                       asp-action="Logout"
+                       class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>
+                        Çıkış
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+</nav>
+
+<script>
+    (function () {
+        const btn = document.getElementById("sidebarToggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-collapsed");
+        });
+    })();
+</script>
